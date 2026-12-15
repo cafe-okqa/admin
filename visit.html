@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visit | OKQA</title>
+  <link rel="icon" href="./images/logo.jpg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <section class="page-head wave-bottom">
+    <div class="wrap">
+      <a class="back" href="./index.html"><i class="fa-solid fa-arrow-left flip"></i><span data-i18n="backHome"></span></a>
+      <h1 data-i18n="visitTitle"></h1>
+      <p class="sub" data-i18n="visitSub"></p>
+    </div>
+  </section>
+
+  <main class="wrap section">
+    <div class="card two">
+      <div>
+        <div class="info-row"><i class="fa-solid fa-location-dot"></i><div><b data-i18n="address"></b><span class="muted" data-cfg="address"></span></div></div>
+        <div class="info-row"><i class="fa-regular fa-clock"></i><div><b data-i18n="hours"></b><span class="muted" data-cfg="hoursText"></span></div></div>
+        <a class="btn" data-maps href="#"><i class="fa-solid fa-diamond-turn-right"></i><span data-i18n="getDirections"></span></a>
+      </div>
+      <iframe class="map" style="height:20rem" title="map" data-map-embed loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="./js/core.js"></script>
+</body>
+</html>

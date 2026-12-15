@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Table | OKQA</title>
+  <link rel="icon" href="./images/logo.jpg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-page="book">
+  <header id="site-header"></header>
+
+  <section class="page-head wave-bottom">
+    <div class="wrap">
+      <a class="back" href="./index.html"><i class="fa-solid fa-arrow-left flip"></i><span data-i18n="backHome"></span></a>
+      <h1 data-i18n="bookTitle"></h1>
+      <p class="sub"><i class="fa-regular fa-clock"></i> <span data-cfg="hoursText"></span></p>
+    </div>
+  </section>
+
+  <main class="wrap section narrow">
+    <form id="b-form" class="card form" novalidate>
+      <div class="field">
+        <label for="b-name" data-i18n="bookName"></label>
+        <input id="b-name" type="text" autocomplete="name" data-i18n-placeholder="bookNamePh">
+      </div>
+
+      <div class="field">
+        <label data-i18n="bookGuests"></label>
+        <div class="stepper">
+          <button type="button" id="g-minus" aria-label="-">−</button>
+          <output id="g-val">2</output>
+          <button type="button" id="g-plus" aria-label="+">+</button>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field"><label for="b-date" data-i18n="bookDate"></label><input id="b-date" type="date"></div>
+        <div class="field"><label for="b-time" data-i18n="bookTime"></label><input id="b-time" type="time"></div>
+      </div>
+
+      <div class="field">
+        <label for="b-notes" data-i18n="bookNotes"></label>
+        <textarea id="b-notes" data-i18n-placeholder="bookNotesPh"></textarea>
+      </div>
+
+      <div>
+        <p id="b-err" class="err"></p>
+        <button type="submit" class="btn btn--wa"><i class="fa-brands fa-whatsapp"></i><span data-i18n="bookSend"></span></button>
+      </div>
+    </form>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="./js/core.js"></script>
+</body>
+</html>

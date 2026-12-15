@@ -1,403 +1,92 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>إدارة OKQA</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #f5f4f0;
-      color: #1c1917;
-      padding: 20px;
-    }
-    .wrap { max-width: 920px; margin: 0 auto; }
-    .card {
-      background: #fff;
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-    }
-    h1, h2, h3 { margin-top: 0; }
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    .tab-btn {
-      width: auto;
-      padding: 10px 18px;
-      border-radius: 10px;
-      border: 1px solid #d6d3d1;
-      background: #fff;
-      color: #1c1917;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .tab-btn.active {
-      background: #1c1917;
-      color: #fff;
-      border-color: #1c1917;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    label {
-      display: block;
-      font-size: 13px;
-      color: #57534e;
-      margin-bottom: 4px;
-    }
-    input, select, textarea, button {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid #d6d3d1;
-      font-size: 14px;
-      font-family: inherit;
-    }
-    textarea { min-height: 76px; resize: vertical; }
-    input[type="checkbox"] { width: auto; transform: scale(1.15); margin-left: 8px; }
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 10px 0 14px;
-    }
-    button.primary {
-      background: #1c1917;
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    button.primary:disabled { opacity: 0.6; cursor: not-allowed; }
-    button.danger {
-      background: #dc2626;
-      color: #fff;
-      border: none;
-      width: auto;
-      padding: 6px 12px;
-      cursor: pointer;
-      border-radius: 6px;
-    }
-    button.secondary {
-      background: #e7e5e4;
-      color: #1c1917;
-      border: none;
-      width: auto;
-      padding: 8px 14px;
-      cursor: pointer;
-      border-radius: 8px;
-    }
-    .row-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid #f0efeb;
-    }
-    .row-item:last-child { border-bottom: none; }
-    .row-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-    .thumb {
-      width: 48px;
-      height: 48px;
-      object-fit: cover;
-      border-radius: 8px;
-      background: #f5f5f4;
-      flex-shrink: 0;
-    }
-    .msg {
-      margin-top: 10px;
-      font-size: 14px;
-      min-height: 20px;
-    }
-    .ok { color: #15803d; }
-    .err { color: #b91c1c; }
-    .hidden { display: none; }
-    hr.sep { border: none; border-top: 1px solid #e7e5e4; margin: 22px 0; }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <!-- تسجيل الدخول -->
-    <div id="login-box" class="card">
-      <h2>تسجيل دخول الإدارة</h2>
-      <form id="login-form">
-        <div class="grid">
-          <div>
-            <label>البريد الإلكتروني</label>
-            <input type="email" id="email" required />
-          </div>
-          <div>
-            <label>كلمة المرور</label>
-            <input type="password" id="password" required />
+<!doctype html>
+<html lang="en" class="p-2">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OKQA | Café in Tartus</title>
+    <link rel="icon" href="./images/logo.jpg" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body data-page="home">
+    <header id="site-header"></header>
+
+    <section class="hero wave-bottom">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="brewing"></p>
+        <h1><span data-i18n="heroTitle1"></span><br /><span data-i18n="heroTitle2"></span></h1>
+        <a class="btn btn--light" href="./menu.html"><span data-i18n="exploreMenu"></span><i class="fa-solid fa-arrow-right flip"></i></a>
+      </div>
+    </section>
+
+    <main>
+      <!-- شريط صور -->
+      <section class="wrap section " >
+        <h2 class="section-title"><span data-i18n="goodCoffee1"></span> <span data-i18n="goodCoffee2"></span></h2>
+        <p class="muted" data-i18n="goodCoffeeSub"></p>
+        <div class="strip no-scrollbar">
+          <img src="./images/main/coffee1.jfif" alt="" loading="lazy" />
+          <img src="./images/main/coffee2.jfif" alt="" loading="lazy" />
+          <img src="./images/main/coffee3.jfif" alt="" loading="lazy" />
+        </div>
+      </section>
+
+      <!-- الأصناف (من data/main.json) -->
+      <section class="wrap section">
+        <div class="section-head"><h2 class="section-title" data-i18n="exploreCats"></h2></div>
+        <div id="home-cats" class="cats"></div>
+      </section>
+
+      <!-- الأكثر طلباً -->
+      <section class="wrap section">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="mostLoved"></h2>
+          <a class="link-more" href="./menu.html" data-i18n="viewAll"></a>
+        </div>
+        <div id="home-popular" class="grid"></div>
+      </section>
+
+      <!-- قصتنا -->
+      <section class="wrap section">
+        <div class="card teaser">
+          <img src="./images/main/about.jpg" alt="" loading="lazy" />
+          <div class="txt">
+            <h2 class="section-title" data-i18n="aboutTitle"></h2>
+            <p class="muted" data-i18n="storyTeaser"></p>
+            <div><a class="btn" href="./about.html" data-i18n="readMore"></a></div>
           </div>
         </div>
-        <button type="submit" class="primary">دخول</button>
-        <div id="login-msg" class="msg err"></div>
-      </form>
-    </div>
+      </section>
 
-    <!-- لوحة التحكم -->
-    <div id="panel-box" class="hidden">
-      <div class="card topbar">
-        <div>
-          <h1 style="margin-bottom:4px;">لوحة تحكم OKQA</h1>
-          <small id="user-email" style="color:#57534e;"></small>
+      <!-- معرض مصغّر -->
+      <section class="wrap section">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="galleryTitle"></h2>
+          <a class="link-more" href="./gallery.html" data-i18n="seeGallery"></a>
         </div>
-        <button type="button" id="logout-btn" class="secondary">تسجيل خروج</button>
-      </div>
-
-      <!-- التبويبات الرئيسية -->
-      <div class="tabs">
-        <button type="button" class="tab-btn active" data-tab="menu">Menu</button>
-        <button type="button" class="tab-btn" data-tab="events">Events</button>
-        <button type="button" class="tab-btn" data-tab="gallery">Gallery</button>
-        <button type="button" class="tab-btn" data-tab="general">General</button>
-      </div>
-
-      <!-- تبويب Menu -->
-      <section id="tab-menu" class="card">
-        <h2>إضافة صنف جديد (Categories)</h2>
-        <form id="cat-form">
-          <div class="grid">
-            <div>
-              <label>المعرّف بالإنجليزية (مثل: coffee)</label>
-              <input type="text" id="cat-id" required />
-            </div>
-            <div>
-              <label>الاسم بالعربي</label>
-              <input type="text" id="cat-name-ar" required />
-            </div>
-            <div>
-              <label>الاسم بالإنجليزية</label>
-              <input type="text" id="cat-name" required />
-            </div>
-            <div>
-              <label>صورة الصنف (اختياري)</label>
-              <input type="file" id="cat-file" accept="image/*" />
-            </div>
-          </div>
-          <button type="submit" class="primary">حفظ الصنف</button>
-          <div id="cat-msg" class="msg"></div>
-        </form>
-        <div id="cat-list" style="margin-top:14px;"></div>
-
-        <hr class="sep" />
-
-        <h2>إضافة منتج جديد (Products)</h2>
-        <form id="prod-form">
-          <div class="grid">
-            <div>
-              <label>الصنف</label>
-              <select id="prod-cat" required></select>
-            </div>
-            <div>
-              <label>الاسم بالعربي</label>
-              <input type="text" id="prod-name-ar" required />
-            </div>
-            <div>
-              <label>الاسم بالإنجليزية</label>
-              <input type="text" id="prod-name" required />
-            </div>
-            <div>
-              <label>السعر</label>
-              <input type="number" step="any" id="prod-price" required />
-            </div>
-          </div>
-          <div class="grid">
-            <div>
-              <label>عبارة قصيرة بالعربي (Tagline AR)</label>
-              <input type="text" id="prod-tag-ar" />
-            </div>
-            <div>
-              <label>عبارة قصيرة بالإنجليزية (Tagline EN)</label>
-              <input type="text" id="prod-tag" />
-            </div>
-            <div>
-              <label>صورة المنتج</label>
-              <input type="file" id="prod-file" accept="image/*" />
-            </div>
-          </div>
-          <div class="grid">
-            <div>
-              <label>الوصف بالعربي</label>
-              <textarea id="prod-desc-ar"></textarea>
-            </div>
-            <div>
-              <label>الوصف بالإنجليزية</label>
-              <textarea id="prod-desc"></textarea>
-            </div>
-          </div>
-          <div class="check-row">
-            <input type="checkbox" id="prod-popular" />
-            <label for="prod-popular" style="margin:0;color:#1c1917;">الأكثر طلباً (Popular)</label>
-          </div>
-          <button type="submit" class="primary">رفع الصورة وحفظ المنتج</button>
-          <div id="prod-msg" class="msg"></div>
-        </form>
-        <div id="prod-list" style="margin-top:14px;"></div>
+        <div id="home-gallery" class="mini-gal"></div>
       </section>
 
-      <!-- تبويب Events -->
-      <section id="tab-events" class="card hidden">
-        <h2>إضافة فعالية جديدة (Events)</h2>
-        <form id="event-form">
-          <div class="grid">
-            <div>
-              <label>العنوان بالعربي</label>
-              <input type="text" id="ev-title-ar" required />
+      <!-- زورونا -->
+      <section class="wrap section">
+        <div class="card two">
+          <div>
+            <h2 class="section-title" data-i18n="visitUs"></h2>
+            <div class="info-row" style="margin-top: 1rem">
+              <i class="fa-solid fa-location-dot"></i>
+              <div><b data-i18n="address"></b><span class="muted" data-cfg="address"></span></div>
             </div>
-            <div>
-              <label>العنوان بالإنجليزية</label>
-              <input type="text" id="ev-title" required />
+            <div class="info-row">
+              <i class="fa-regular fa-clock"></i>
+              <div><b data-i18n="hours"></b><span class="muted" data-cfg="hoursText"></span></div>
             </div>
-            <div>
-              <label>التاريخ</label>
-              <input type="date" id="ev-date" />
-            </div>
-            <div>
-              <label>الوقت (مثال: 20:00)</label>
-              <input type="text" id="ev-time" />
-            </div>
+            <a class="btn" data-maps href="#" data-i18n="getDirections"></a>
           </div>
-          <div class="grid">
-            <div>
-              <label>الوصف بالعربي</label>
-              <textarea id="ev-desc-ar"></textarea>
-            </div>
-            <div>
-              <label>الوصف بالإنجليزية</label>
-              <textarea id="ev-desc"></textarea>
-            </div>
-            <div>
-              <label>صورة الفعالية (اختياري)</label>
-              <input type="file" id="ev-file" accept="image/*" />
-            </div>
-          </div>
-          <button type="submit" class="primary">حفظ الفعالية</button>
-          <div id="ev-msg" class="msg"></div>
-        </form>
-        <div id="ev-list" style="margin-top:14px;"></div>
+          <iframe class="map" title="map" data-map-embed loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
       </section>
+    </main>
 
-      <!-- تبويب Gallery -->
-      <section id="tab-gallery" class="card hidden">
-        <h2>إضافة صورة إلى المعرض (Gallery)</h2>
-        <form id="gallery-form">
-          <div class="grid">
-            <div>
-              <label>اختر الصورة</label>
-              <input type="file" id="gal-file" accept="image/*" required />
-            </div>
-            <div>
-              <label>الوصف بالعربي (Alt AR)</label>
-              <input type="text" id="gal-alt-ar" />
-            </div>
-            <div>
-              <label>الوصف بالإنجليزية (Alt EN)</label>
-              <input type="text" id="gal-alt" />
-            </div>
-          </div>
-          <button type="submit" class="primary">رفع وإضافة للمعرض</button>
-          <div id="gal-msg" class="msg"></div>
-        </form>
-        <div id="gal-list" style="margin-top:14px;"></div>
-      </section>
-
-      <!-- تبويب General (Config) -->
-      <section id="tab-general" class="card hidden">
-        <h2>الإعدادات العامة (Config)</h2>
-        <form id="cfg-form">
-          <div class="grid">
-            <div>
-              <label>اسم العلامة التجارية (Brand)</label>
-              <input type="text" id="cfg-brand" />
-            </div>
-            <div>
-              <label>اللغة الافتراضية</label>
-              <select id="cfg-lang">
-                <option value="ar">ar</option>
-                <option value="en">en</option>
-              </select>
-            </div>
-            <div>
-              <label>رقم الواتساب (مثال: 9639...)</label>
-              <input type="text" id="cfg-wa" />
-            </div>
-            <div>
-              <label>عدد الطاولات</label>
-              <input type="number" id="cfg-tables" />
-            </div>
-          </div>
-          <div class="grid">
-            <div>
-              <label>رابط إنستغرام</label>
-              <input type="text" id="cfg-insta" />
-            </div>
-            <div>
-              <label>رابط ماسنجر</label>
-              <input type="text" id="cfg-msg-url" />
-            </div>
-            <div>
-              <label>وقت الفتح</label>
-              <input type="text" id="cfg-open" placeholder="08:00" />
-            </div>
-            <div>
-              <label>وقت الإغلاق</label>
-              <input type="text" id="cfg-close" placeholder="00:00" />
-            </div>
-          </div>
-          <div class="grid">
-            <div>
-              <label>خط العرض (Lat)</label>
-              <input type="number" step="any" id="cfg-lat" />
-            </div>
-            <div>
-              <label>خط الطول (Lng)</label>
-              <input type="number" step="any" id="cfg-lng" />
-            </div>
-            <div>
-              <label>رابط الخريطة (Map URL)</label>
-              <input type="text" id="cfg-map-url" />
-            </div>
-            <div>
-              <label>معامل تقسيم السعر (Divider)</label>
-              <input type="number" step="any" id="cfg-divider" />
-            </div>
-          </div>
-          <div class="check-row">
-            <input type="checkbox" id="cfg-show-old" />
-            <label for="cfg-show-old" style="margin:0;color:#1c1917;">إظهار السعر القديم (Show Old Price)</label>
-          </div>
-          <button type="submit" class="primary">حفظ الإعدادات</button>
-          <div id="cfg-msg" class="msg"></div>
-        </form>
-      </section>
-    </div>
-  </div>
-
-  <script src="./admin.js"></script>
-</body>
+    <footer id="site-footer"></footer>
+    <script src="./js/core.js"></script>
+  </body>
 </html>

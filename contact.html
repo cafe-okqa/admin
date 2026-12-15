@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | OKQA</title>
+  <link rel="icon" href="./images/logo.jpg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-page="contact">
+  <header id="site-header"></header>
+
+  <section class="page-head wave-bottom">
+    <div class="wrap">
+      <a class="back" href="./index.html"><i class="fa-solid fa-arrow-left flip"></i><span data-i18n="backHome"></span></a>
+      <h1 data-i18n="contactTitle"></h1>
+      <p class="sub" data-i18n="contactSub"></p>
+    </div>
+  </section>
+
+  <main class="wrap section">
+    <div class="two">
+      <form id="c-form" class="card form" novalidate>
+        <div class="field"><label for="c-name" data-i18n="yourName"></label><input id="c-name" type="text" autocomplete="name"></div>
+        <div class="field"><label for="c-msg" data-i18n="yourMessage"></label><textarea id="c-msg"></textarea></div>
+        <div>
+          <p id="c-err" class="err"></p>
+          <button type="submit" class="btn btn--wa"><i class="fa-brands fa-whatsapp"></i><span data-i18n="sendMessage"></span></button>
+        </div>
+      </form>
+
+      <div class="btn-row" style="align-content:start">
+        <a class="card btn--ghost btn" data-wa href="#"><i class="fa-brands fa-whatsapp"></i><span data-i18n="chatWhatsapp"></span></a>
+        <a class="card btn--ghost btn" href="./book.html"><i class="fa-regular fa-calendar-check"></i><span data-i18n="book"></span></a>
+        <div class="card">
+          <b data-i18n="followUs"></b>
+          <div class="socials">
+            <a class="circle" data-insta href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a class="circle" data-wa href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a class="circle" data-messenger href="#" aria-label="Messenger"><i class="fa-brands fa-facebook-messenger"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="./js/core.js"></script>
+</body>
+</html>

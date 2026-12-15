@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OKQA</title>
+  <link rel="icon" href="./images/logo.jpg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-page="product">
+  <header id="site-header"></header>
+
+  <main class="wrap section">
+    <a class="back dark" href="./menu.html"><i class="fa-solid fa-arrow-left flip"></i><span data-i18n="backMenu"></span></a>
+
+    <div class="product">
+      <div class="gal">
+        <img id="p-img" alt="">
+        <button id="p-prev" class="gal-btn prev" type="button" hidden aria-label="Previous">‹</button>
+        <button id="p-next" class="gal-btn next" type="button" hidden aria-label="Next">›</button>
+      </div>
+
+      <div class="p-info">
+        <div class="p-top">
+          <h1 id="p-name"></h1>
+          <button id="p-fav" class="heart-btn static" type="button"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <p id="p-tag" class="tagline"></p>
+        <p id="p-desc" class="muted"></p>
+        <div id="p-price"></div>
+
+        <div class="stepper">
+          <button id="p-minus" type="button" aria-label="-">−</button>
+          <output id="p-qty">1</output>
+          <button id="p-plus" type="button" aria-label="+">+</button>
+        </div>
+
+        <button id="p-add" class="btn" type="button" data-i18n="addToOrder"></button>
+        <p id="p-msg" class="ok"></p>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="./js/core.js"></script>
+</body>
+</html>

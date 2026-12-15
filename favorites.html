@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favorites | OKQA</title>
+  <link rel="icon" href="./images/logo.jpg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-page="favorites">
+  <header id="site-header"></header>
+
+  <section class="page-head wave-bottom">
+    <div class="wrap">
+      <a class="back" href="./menu.html"><i class="fa-solid fa-arrow-left flip"></i><span data-i18n="backMenu"></span></a>
+      <h1 data-i18n="favTitle"></h1>
+    </div>
+  </section>
+
+  <main class="wrap section">
+    <div id="f-empty" class="card empty narrow" hidden>
+      <i class="fa-regular fa-heart big"></i>
+      <h3 data-i18n="favEmptyTitle"></h3>
+      <p data-i18n="favEmptyText"></p>
+      <a class="btn" href="./menu.html" data-i18n="browseMenu"></a>
+    </div>
+    <div id="f-grid" class="grid" hidden></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="./js/core.js"></script>
+</body>
+</html>

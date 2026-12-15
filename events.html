@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events | OKQA</title>
+  <link rel="icon" href="./images/logo.jpg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-page="events">
+  <header id="site-header"></header>
+
+  <section class="page-head wave-bottom">
+    <div class="wrap">
+      <a class="back" href="./index.html"><i class="fa-solid fa-arrow-left flip"></i><span data-i18n="backHome"></span></a>
+      <h1 data-i18n="eventsTitle"></h1>
+    </div>
+  </section>
+
+  <main class="wrap section narrow">
+    <!-- ✏️ الفعاليات بتنضاف من data/events.json
+         أو اكتب HTML الخاص فيك جوّا هالـ section -->
+    <section id="ev-list" class="events"></section>
+    <!-- نهاية مكان الفعاليات -->
+
+    <div id="ev-empty" class="card empty" hidden>
+      <i class="fa-solid fa-champagne-glasses big"></i>
+      <h3 data-i18n="eventsEmptyTitle"></h3>
+      <p data-i18n="eventsEmptyText"></p>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="./js/core.js"></script>
+</body>
+</html>
