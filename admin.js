@@ -21,8 +21,13 @@
   // تخزين كائن الإعدادات (JSONB) الحالي للمحافظة على أي مفاتيح إضافية عند التحديث
   var currentConfigData = {};
 
-  // تخزين المنتجات المحملة لتسهيل البحث الفوري
+  // تخزين الأصناف والمنتجات المحملة للفلترة والبحث الفوري
+  var allCategories = [];
   var allProducts = [];
+
+  // حالة تعديل الصنف الحالي
+  var editingCategoryId = null;
+  var editingCategoryRecord = null;
 
   // حالة تعديل المنتج الحالي (null عند الإضافة، أو معرف المنتج عند التعديل)
   var editingProductId = null;
@@ -89,7 +94,13 @@
   // تهريب النصوص قبل إدخالها بـ innerHTML
   function esc(v) {
     return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
-      return { "&": "&", "<": "<", ">": ">", '"': "", "'": "'" }[c];
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      }[c];
     });
   }
 
@@ -254,25 +265,98 @@
   });
 
   /* ---------- Categories ---------- */
-  function loadCategories() {
-    api("GET", "/rest/v1/categories?select=*&order=id.asc", null, false, function (err, rows) {
-      if (err) return;
-      var list = Array.isArray(rows) ? rows : [];
-      var sel = $("prod-cat");
-      sel.innerHTML = list
+  function syncCategorySelects() {
+    var sel = $("prod-cat");
+    if (sel) {
+      var prevVal = sel.value;
+      sel.innerHTML = allCategories
         .map(function (c) {
           return '<option value="' + esc(c.id) + '">' + esc(c.name_ar || c.name) + " (" + esc(c.id) + ")</option>";
         })
         .join("");
+      if (prevVal && allCategories.some(function (c) { return String(c.id) === String(prevVal); })) {
+        sel.value = prevVal;
+      }
+    }
+
+    var filterSel = $("prod-cat-filter");
+    if (filterSel) {
+      var prevFilter = filterSel.value;
+      filterSel.innerHTML =
+        '<option value="">كل الأصناف</option>' +
+        allCategories
+          .map(function (c) {
+            return '<option value="' + esc(c.id) + '">' + esc(c.name_ar || c.name) + "</option>";
+          })
+          .join("");
+      if (prevFilter && allCategories.some(function (c) { return String(c.id) === String(prevFilter); })) {
+        filterSel.value = prevFilter;
+      }
+    }
+  }
+
+  function resetCategoryForm() {
+    editingCategoryId = null;
+    editingCategoryRecord = null;
+    $("cat-form").reset();
+    if ($("cat-id")) $("cat-id").disabled = false;
+    if ($("cat-form-title")) $("cat-form-title").textContent = "إضافة صنف جديد (Categories)";
+    if ($("cat-submit-btn")) $("cat-submit-btn").textContent = "حفظ الصنف";
+    if ($("cat-cancel-btn")) $("cat-cancel-btn").classList.add("hidden");
+    if ($("cat-current-img")) $("cat-current-img").classList.add("hidden");
+    if ($("cat-current-img-thumb")) $("cat-current-img-thumb").src = "";
+  }
+
+  function startEditCategory(c) {
+    editingCategoryId = c.id;
+    editingCategoryRecord = c;
+    if ($("cat-id")) {
+      $("cat-id").value = c.id || "";
+      $("cat-id").disabled = true;
+    }
+    if ($("cat-name-ar")) $("cat-name-ar").value = c.name_ar || "";
+    if ($("cat-name")) $("cat-name").value = c.name || "";
+    if ($("cat-file")) $("cat-file").value = "";
+
+    if ($("cat-current-img") && $("cat-current-img-thumb")) {
+      if (c.image) {
+        $("cat-current-img").classList.remove("hidden");
+        $("cat-current-img-thumb").src = c.image;
+      } else {
+        $("cat-current-img").classList.add("hidden");
+        $("cat-current-img-thumb").src = "";
+      }
+    }
+
+    if ($("cat-form-title")) $("cat-form-title").textContent = "تعديل الصنف: " + (c.name_ar || c.name || c.id);
+    if ($("cat-submit-btn")) $("cat-submit-btn").textContent = "حفظ تعديلات الصنف";
+    if ($("cat-cancel-btn")) $("cat-cancel-btn").classList.remove("hidden");
+    setMsg("cat-msg", "", false);
+    $("cat-form").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  if ($("cat-cancel-btn")) {
+    $("cat-cancel-btn").addEventListener("click", function () {
+      resetCategoryForm();
+      setMsg("cat-msg", "", false);
+    });
+  }
+
+  function loadCategories() {
+    api("GET", "/rest/v1/categories?select=*&order=id.asc", null, false, function (err, rows) {
+      if (err) return;
+      allCategories = Array.isArray(rows) ? rows : [];
+      syncCategorySelects();
+      renderProductsList();
 
       var box = $("cat-list");
       box.innerHTML = "";
-      if (!list.length) {
+      if (!allCategories.length) {
         box.innerHTML = '<div class="item-meta" style="padding:10px;">لا توجد أصناف مضافة بعد.</div>';
         return;
       }
 
-      list.forEach(function (c) {
+      allCategories.forEach(function (c) {
         var row = document.createElement("div");
         row.className = "row-item";
         row.innerHTML =
@@ -286,6 +370,17 @@
           (c.name ? '<div class="item-meta">' + esc(c.name) + "</div>" : "") +
           "</div></div>";
 
+        var actions = document.createElement("div");
+        actions.className = "row-actions";
+
+        var edit = document.createElement("button");
+        edit.type = "button";
+        edit.className = "secondary";
+        edit.textContent = "تعديل";
+        edit.addEventListener("click", function () {
+          startEditCategory(c);
+        });
+
         var del = document.createElement("button");
         del.type = "button";
         del.className = "danger";
@@ -294,12 +389,16 @@
           if (!confirm("حذف الصنف بيحذف كل منتجاته. متأكد؟")) return;
           api("DELETE", "/rest/v1/categories?id=eq." + encodeURIComponent(c.id), null, false, function (e2) {
             if (!e2) {
+              if (editingCategoryId === c.id) resetCategoryForm();
               loadCategories();
               loadProducts();
             }
           });
         });
-        row.appendChild(del);
+
+        actions.appendChild(edit);
+        actions.appendChild(del);
+        row.appendChild(actions);
         box.appendChild(row);
       });
     });
@@ -307,30 +406,44 @@
 
   $("cat-form").addEventListener("submit", function (e) {
     e.preventDefault();
-    if (!/^[a-z0-9_-]+$/.test($("cat-id").value.trim())) {
+    var isEditing = editingCategoryId !== null;
+    var catId = isEditing ? editingCategoryId : $("cat-id").value.trim();
+
+    if (!isEditing && !/^[a-z0-9_-]+$/.test(catId)) {
       return setMsg("cat-msg", "المعرّف: أحرف إنجليزية صغيرة وأرقام و - و _ فقط", true);
     }
-    setMsg("cat-msg", "جاري الحفظ...", false);
+
+    setMsg("cat-msg", isEditing ? "جاري حفظ التعديلات..." : "جاري الحفظ...", false);
     var file = $("cat-file").files[0];
+
     uploadFile("categories", file, function (upErr, imgUrl) {
       if (upErr) return setMsg("cat-msg", upErr, true);
-      api(
-        "POST",
-        "/rest/v1/categories",
-        {
-          id: $("cat-id").value.trim(),
-          name_ar: $("cat-name-ar").value.trim(),
-          name: $("cat-name").value.trim(),
-          image: imgUrl || null,
-        },
-        false,
-        function (err) {
+
+      var prevImg = (editingCategoryRecord && editingCategoryRecord.image) || null;
+      var finalImg = imgUrl || (isEditing ? prevImg : null);
+
+      var payload = {
+        name_ar: $("cat-name-ar").value.trim(),
+        name: $("cat-name").value.trim(),
+        image: finalImg,
+      };
+
+      if (isEditing) {
+        api("PATCH", "/rest/v1/categories?id=eq." + encodeURIComponent(catId), payload, false, function (err) {
+          if (err) return setMsg("cat-msg", err, true);
+          resetCategoryForm();
+          setMsg("cat-msg", "تم تحديث الصنف بنجاح", false);
+          loadCategories();
+        });
+      } else {
+        payload.id = catId;
+        api("POST", "/rest/v1/categories", payload, false, function (err) {
           if (err) return setMsg("cat-msg", err, true);
           $("cat-form").reset();
           setMsg("cat-msg", "تم حفظ الصنف بنجاح", false);
           loadCategories();
-        },
-      );
+        });
+      }
     });
   });
 
@@ -381,14 +494,25 @@
     setMsg("prod-msg", "", false);
   });
 
+  function getCategoryLabel(catId) {
+    if (!catId) return "";
+    var match = allCategories.find(function (c) {
+      return String(c.id) === String(catId);
+    });
+    return match ? match.name_ar || match.name || match.id : catId;
+  }
+
   function renderProductsList() {
     var q = ($("prod-search") ? $("prod-search").value : "").trim().toLowerCase();
+    var selectedCat = $("prod-cat-filter") ? $("prod-cat-filter").value : "";
     var box = $("prod-list");
+    if (!box) return;
     box.innerHTML = "";
 
     var filtered = allProducts.filter(function (p) {
+      if (selectedCat && String(p.category_id) !== String(selectedCat)) return false;
       if (!q) return true;
-      var hay = [p.name_ar, p.name, p.category_id, p.tagline_ar, p.tagline]
+      var hay = [p.name_ar, p.name, p.category_id, getCategoryLabel(p.category_id), p.tagline_ar, p.tagline]
         .filter(Boolean)
         .join(" ")
         .toLowerCase();
@@ -402,6 +526,7 @@
 
     filtered.forEach(function (p) {
       var img = p.img_url || (Array.isArray(p.images) && p.images[0]) || "";
+      var catLabel = getCategoryLabel(p.category_id);
       var row = document.createElement("div");
       row.className = "row-item";
       row.innerHTML =
@@ -413,7 +538,7 @@
         (p.popular ? ' <span class="badge-pill">★ الأكثر طلباً</span>' : "") +
         '<div class="item-meta">السعر: ' +
         esc(p.price) +
-        (p.category_id ? " • الصنف: " + esc(p.category_id) : "") +
+        (catLabel ? " • الصنف: " + esc(catLabel) : "") +
         "</div></div></div>";
 
       var actions = document.createElement("div");
@@ -458,6 +583,9 @@
 
   if ($("prod-search")) {
     $("prod-search").addEventListener("input", renderProductsList);
+  }
+  if ($("prod-cat-filter")) {
+    $("prod-cat-filter").addEventListener("change", renderProductsList);
   }
 
   $("prod-form").addEventListener("submit", function (e) {
